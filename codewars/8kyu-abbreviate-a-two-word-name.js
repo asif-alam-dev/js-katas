@@ -19,3 +19,14 @@ function abbrevName(name) {
 
   return result;
 }
+
+//versión 2
+
+const abbrevName2 = (name) =>
+  name
+    .split(" ")
+    .map((cadaNombre) => cadaNombre[0])
+    .join(".")
+    .toUpperCase();
+
+console.log(abbrevName2("asif alam santa"));
