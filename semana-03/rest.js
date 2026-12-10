@@ -18,7 +18,7 @@ const verComentarios = async (postNumero) => {
   }
 };
 
-verComentarios(3);
+//verComentarios(3);
 // dirá que url no existe o no válido.
 
 const verPosts = async () => {
@@ -40,4 +40,32 @@ const verPosts = async () => {
   }
 };
 
-verPosts();
+//verPosts();
+
+const crearPost = async () => {
+  try {
+    const enviar = await fetch("https://jsonplaceholder.typicode.com/posts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: "Cosas de Alan",
+        body: "Aquí aprendiendo hacer un POST",
+        userId: 1,
+      }),
+    });
+
+    console.log(enviar.status, enviar.ok);
+
+    if (!enviar.ok) {
+      throw new Error(`Error HTTP (${enviar.status})`);
+    }
+
+    const enviado = await enviar.json();
+    console.log(enviado);
+  } catch (error) {
+    console.log("Error completo:", error);
+    console.log("Error simple:", error.message);
+  }
+};
+
+crearPost();
