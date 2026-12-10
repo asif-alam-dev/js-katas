@@ -68,4 +68,58 @@ const crearPost = async () => {
   }
 };
 
-crearPost();
+//crearPost();
+
+const modificarPost = async (numeroPost) => {
+  try {
+    const enviar = await fetch(
+      `https://jsonplaceholder.typicode.com/posts/${numeroPost}`,
+      {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Cosas de Asif Alam",
+        }),
+      },
+    );
+
+    console.log(enviar.status, enviar.ok);
+
+    if (!enviar.ok) {
+      throw new Error(`Error HTTP (${enviar.status})`);
+    }
+
+    const enviado = await enviar.json();
+    console.log(enviado);
+  } catch (error) {
+    console.log("Error completo:", error);
+    console.log("Error simple:", error.message);
+  }
+};
+
+modificarPost(1);
+
+const borrarPost = async (numeroPost) => {
+  try {
+    const enviar = await fetch(
+      `https://jsonplaceholder.typicode.com/posts/${numeroPost}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    console.log(enviar.status, enviar.ok);
+
+    if (!enviar.ok) {
+      throw new Error(`Error HTTP (${enviar.status})`);
+    }
+
+    const enviado = await enviar.json();
+    console.log(enviado);
+  } catch (error) {
+    console.log("Error completo:", error);
+    console.log("Error simple:", error.message);
+  }
+};
+
+borrarPost(100);
